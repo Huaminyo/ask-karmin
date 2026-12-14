@@ -44,8 +44,14 @@
       <section class="facts">
         <div class="fact"><b>No provider key</b><span>Answers run on the visitor's ChatGPT, Claude or Gemini plan, held in AI Wallet.</span></div>
         <div class="fact"><b>Grounded answers</b><span>The model must call the MCP tools before answering about projects or skills.</span></div>
-        <div class="fact"><b>One script tag</b><span>The whole chat is the AI Connect Web Component plus a stateless MCP endpoint.</span></div>
+        <div class="fact"><b>Two modules, one server</b><span>Search bar and full chat share the same MCP tools and the same visitor account.</span></div>
       </section>
+      <aiconnect-search
+        mcp="/api/mcp"
+        system="You answer questions about Karmin, a builder of AI content, web and app products. Always call get_profile, search_projects or list_skills before answering about him, and only state facts the tools returned. Answer in the visitor's language, in two or three sentences, with a project link when relevant."
+        suggestions='["Web3 projects", "AI skills", "Remote availability"]'
+        tool-labels='{"get_profile": "Reading profile", "search_projects": "Searching projects", "list_skills": "Listing skills"}'
+      ></aiconnect-search>
       <aiconnect-chat
         variant="inline"
         mcp="/api/mcp"
