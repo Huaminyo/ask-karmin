@@ -1,0 +1,1 @@
+{"dependencies":{"@modelcontextprotocol/sdk":"^1.0.0"},"description":"Portfolio chat on the visitor's own AI account, built with TensorPass AI Connect and an MCP server.","engines":{"node":">=20"},"name":"ask-karmin","private":true,"scripts":{"test":"node --test lib/data.test.mjs"},"type":"module","version":"0.1.0"}

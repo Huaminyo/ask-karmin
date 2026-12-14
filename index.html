@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask Karmin — portfolio chat on your own AI account</title>
+    <meta
+      name="description"
+      content="Ask about Karmin's projects and skills. The chat answers on your own AI account through TensorPass AI Connect and reads its facts from an MCP server."
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--aic-ground, #f7f7f5);
+        color: var(--aic-ink, #16181d);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { max-width: 780px; margin: 0 auto; padding: 48px 20px 72px; display: grid; gap: 20px; }
+      .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--aic-muted, #5b6068); margin: 0; }
+      h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); letter-spacing: -0.02em; line-height: 1.08; }
+      p.lead { margin: 0; font-size: 17px; line-height: 1.55; color: var(--aic-muted, #5b6068); }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+      .fact { border: 1px solid var(--aic-border, #e2e2dc); border-radius: 14px; padding: 14px 16px; background: var(--aic-surface, #fff); }
+      .fact b { display: block; font-size: 15px; margin-bottom: 4px; }
+      .fact span { font-size: 14px; line-height: 1.45; color: var(--aic-muted, #5b6068); }
+      aiconnect-chat { --aic-inline-height: 620px; }
+      footer { font-size: 14px; color: var(--aic-muted, #5b6068); line-height: 1.6; }
+      footer a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Karmin · Vibe Coder</p>
+      <h1>Ask about my work. Your AI answers, my data grounds it.</h1>
+      <p class="lead">
+        This portfolio chat runs on <strong>your own AI account</strong> through
+        <a href="https://tensorpass.app">TensorPass AI Connect</a>. The site holds no provider key
+        and pays nothing per answer. Every fact comes from an MCP server with three tools:
+        profile, project search and skills.
+      </p>
+      <section class="facts">
+        <div class="fact"><b>No provider key</b><span>Answers run on the visitor's ChatGPT, Claude or Gemini plan, held in AI Wallet.</span></div>
+        <div class="fact"><b>Grounded answers</b><span>The model must call the MCP tools before answering about projects or skills.</span></div>
+        <div class="fact"><b>One script tag</b><span>The whole chat is the AI Connect Web Component plus a stateless MCP endpoint.</span></div>
+      </section>
+      <aiconnect-chat
+        variant="inline"
+        mcp="/api/mcp"
+        heading="Ask Karmin"
+        credit
+        system="You answer questions about Karmin, a vibe coder who builds AI content, web and app products. Always call get_profile, search_projects or list_skills before answering about him, and only state facts the tools returned. If the tools do not cover something, say so plainly. Answer in the visitor's language. Keep answers short and concrete, with project links when relevant."
+        suggestions='["What has Karmin built?", "What are his AI skills?", "Is he available for remote work?"]'
+        tool-labels='{"get_profile": "Reading profile", "search_projects": "Searching projects", "list_skills": "Listing skills"}'
+      ></aiconnect-chat>
+      <footer>
+        Built by Karmin with <a href="https://github.com/tensorpass/aiconnect">AI Connect</a> (Apache 2.0).
+        Source: <a href="https://github.com/Huaminyo/ask-karmin">github.com/Huaminyo/ask-karmin</a> ·
+        Portfolio: <a href="https://karminporto.cv">karminporto.cv</a>
+      </footer>
+    </main>
+  </body>
+</html>
