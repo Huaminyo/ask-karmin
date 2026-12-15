@@ -8,8 +8,10 @@ provider key and pays nothing per answer.
 
 ## How it works
 
-- `index.html` — one script tag loads the AI Connect Web Components from jsDelivr, and
-  `<aiconnect-chat variant="inline" mcp="/api/mcp">` renders the chat.
+- `index.html` — one script tag loads the AI Connect Web Components from jsDelivr.
+  Two modules share the same MCP server and visitor account:
+  `<aiconnect-search mcp="/api/mcp">` for short grounded answers, and
+  `<aiconnect-chat variant="inline" mcp="/api/mcp">` for the full conversation.
 - `api/mcp.mjs` — a stateless Streamable HTTP MCP server (one server and transport per
   request) exposing three read-only tools: `get_profile`, `search_projects`, `list_skills`.
 - `lib/data.mjs` — the public portfolio facts behind those tools, plus the tool schemas.
@@ -19,6 +21,17 @@ provider key and pays nothing per answer.
 The visitor connects their ChatGPT, Claude or Gemini account in AI Wallet; the wallet
 sends each request to their provider and streams the answer back to the page. Tool calls
 come back to `/api/mcp`, and the loop continues until the model answers in plain text.
+
+## Verified
+
+- Live page returns HTTP 200 and contains both AI Connect modules.
+- Live `/api/mcp` answers `tools/list` with `get_profile`, `search_projects`
+  and `list_skills`.
+- Tool logic tests pass locally (`npm test`).
+- The same three tools were exercised through a real model tool-calling loop:
+  the model called `search_projects` and `get_profile`, then answered from the
+  returned facts. The visitor AI Wallet connect flow itself still needs a
+  browser with AI Wallet installed to test end to end.
 
 ## Run it
 
